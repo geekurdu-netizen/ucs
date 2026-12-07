@@ -38,51 +38,49 @@ export default function Header() {
           : "bg-white"
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
         <Logo href={isHome ? "#top" : "/"} />
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={getHref(n.href)}
-              className="text-[15px] font-semibold text-navy/75 transition hover:text-brand"
-            >
-              {n.label}
-            </a>
-          ))}
-          <Link
-            href="/express-hub"
-            className={`text-[15px] font-semibold transition ${
-              pathname === "/express-hub"
-                ? "text-ucsred"
-                : "text-navy/75 hover:text-brand"
-            }`}
-          >
-            Express Hub
-          </Link>
+        <nav
+          className="hidden items-center gap-5 xl:gap-7 lg:flex"
+          aria-label="Primary"
+        >
+          {NAV.map((n) => {
+            const active = pathname === n.href;
+            return (
+              <a
+                key={n.href}
+                href={getHref(n.href)}
+                className={`whitespace-nowrap shrink-0 text-[14px] xl:text-[15px] font-semibold transition ${
+                  active ? "text-ucsred" : "text-navy/75 hover:text-brand"
+                }`}
+              >
+                {n.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 shrink-0 lg:flex">
           <a
             href={PORTAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-slate-200 px-3.5 py-2.5 text-[14px] font-semibold text-navy transition hover:border-slate-300 hover:bg-mist"
+            className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 px-3.5 py-2 text-[14px] font-semibold text-navy transition hover:border-slate-300 hover:bg-mist"
           >
             Portal Login
           </a>
           <button
             type="button"
             onClick={() => open("Express Hub")}
-            className="rounded-lg px-3.5 py-2.5 text-[14px] font-semibold text-navy transition hover:bg-mist"
+            className="whitespace-nowrap shrink-0 rounded-lg px-3 py-2 text-[14px] font-semibold text-navy transition hover:bg-mist"
           >
             Franchise
           </button>
           <button
             type="button"
             onClick={() => open("Book A Demo")}
-            className="rounded-lg bg-ucsred px-4.5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-ucsred-dark"
+            className="whitespace-nowrap shrink-0 rounded-lg bg-ucsred px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-ucsred-dark"
           >
             Book A Demo
           </button>
@@ -90,7 +88,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="rounded-md p-2 lg:hidden"
+          className="shrink-0 rounded-md p-2 lg:hidden"
           aria-label="Menu"
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
@@ -101,23 +99,21 @@ export default function Header() {
 
       {menu && (
         <div className="border-t border-slate-200 bg-white px-5 pb-5 lg:hidden">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={getHref(n.href)}
-              onClick={() => setMenu(false)}
-              className="block py-3 text-base font-semibold text-navy"
-            >
-              {n.label}
-            </a>
-          ))}
-          <Link
-            href="/express-hub"
-            onClick={() => setMenu(false)}
-            className="block py-3 text-base font-semibold text-ucsred"
-          >
-            Express Hub Franchise
-          </Link>
+          {NAV.map((n) => {
+            const active = pathname === n.href;
+            return (
+              <a
+                key={n.href}
+                href={getHref(n.href)}
+                onClick={() => setMenu(false)}
+                className={`block py-3 text-base font-semibold ${
+                  active ? "text-ucsred" : "text-navy"
+                }`}
+              >
+                {n.label}
+              </a>
+            );
+          })}
 
           <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             <a
@@ -128,16 +124,13 @@ export default function Header() {
             >
               Portal Login
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMenu(false);
-                open("Express Hub");
-              }}
-              className="rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-navy"
+            <Link
+              href="/express-hub"
+              onClick={() => setMenu(false)}
+              className="rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-navy"
             >
               Express Hub
-            </button>
+            </Link>
             <button
               type="button"
               onClick={() => {
