@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -73,7 +74,15 @@ export default function PublicTrackingPage() {
         <div className="grid-bg absolute inset-0 opacity-50" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-          <UniversalTracker role="public" />
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm font-medium text-navy shadow-sm">
+                Loading shipment tracker...
+              </div>
+            }
+          >
+            <UniversalTracker role="public" />
+          </Suspense>
 
           {/* Multi-Courier & COD Tracking SEO & Info Section */}
           <section

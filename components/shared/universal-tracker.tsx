@@ -1,21 +1,33 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 export function UniversalTracker({ role }: { role: "public" | "admin" }) {
+  const searchParams = useSearchParams();
+  const autoSearchedRef = useRef(false);
+
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<any>(null);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function onTrack(e: React.FormEvent) {
-    e.preventDefault();
+  async function lookupShipment(rawValue: string) {
+    const trimmed = rawValue.trim();
     setErr("");
     setResult(null);
+
+    if (!trimmed) {
+      setErr("Please enter a tracking or reference number.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const res = await fetch(
-        `/api/track?number=${encodeURIComponent(query.trim())}`
+        `/api/track?number=${encodeURIComponent(trimmed)}`,
+        { cache: "no-store" }
       );
       const json = await res.json().catch(() => null);
 
@@ -33,8 +45,32 @@ export function UniversalTracker({ role }: { role: "public" | "admin" }) {
     }
   }
 
+  async function onTrack(e: React.FormEvent) {
+    e.preventDefault();
+    await lookupShipment(query);
+  }
+
+  useEffect(() => {
+    if (autoSearchedRef.current) return;
+
+    const paramNumber =
+      searchParams.get("number")?.trim() ||
+      searchParams.get("cn")?.trim() ||
+      searchParams.get("ref")?.trim() ||
+      "";
+
+    if (paramNumber) {
+      autoSearchedRef.current = true;
+      setQuery(paramNumber);
+      void lookupShipment(paramNumber);
+    }
+  }, [searchParams]);
+
   return (
-    <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+    <div
+      data-tracker-role={role}
+      className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"
+    >
       {/* Header section of the tracker */}
       <div className="bg-navy px-6 py-10 text-center sm:px-12">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
