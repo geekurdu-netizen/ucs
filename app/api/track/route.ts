@@ -32,20 +32,27 @@ export async function GET(req: Request) {
     const selectFields = `
       id,
       ucs_ref_number,
-      courier_tracking_number,
       courier_id,
-      destination_city,
+      courier_tracking_number,
+      franchise_cn_number,
       status,
-      created_at
+      shipper_city,
+      consignee_city,
+      service_type,
+      created_at,
+      booked_at,
+      delivered_at,
+      updated_at
     `;
 
-    // Lookup by internal UCS ref first, then courier tracking number
+    // 1. Match by ucs_ref_number
     let { data: shipment, error: shipmentError } = await supabase
       .from("shipments")
       .select(selectFields)
       .eq("ucs_ref_number", rawNumber)
       .maybeSingle();
 
+    // 2. Match by courier_tracking_number
     if (!shipment && !shipmentError) {
       const byCourier = await supabase
         .from("shipments")
@@ -55,6 +62,18 @@ export async function GET(req: Request) {
 
       shipment = byCourier.data;
       shipmentError = byCourier.error;
+    }
+
+    // 3. Match by franchise_cn_number
+    if (!shipment && !shipmentError) {
+      const byFranchise = await supabase
+        .from("shipments")
+        .select(selectFields)
+        .eq("franchise_cn_number", rawNumber)
+        .maybeSingle();
+
+      shipment = byFranchise.data;
+      shipmentError = byFranchise.error;
     }
 
     if (shipmentError) {
@@ -107,16 +126,24 @@ export async function GET(req: Request) {
       location: ev.remarks || "",
     }));
 
-    const createdFormatted = formatTimestamp(shipment.created_at);
+    const fallbackTimestamp = formatTimestamp(
+      shipment.updated_at || shipment.booked_at || shipment.created_at
+    );
     const lastEventTime =
-      formattedEvents.length > 0 ? formattedEvents[0].timestamp : createdFormatted;
+      formattedEvents.length > 0 ? formattedEvents[0].timestamp : fallbackTimestamp;
 
     return NextResponse.json({
       ok: true,
       data: {
-        trackingNumber: shipment.courier_tracking_number || shipment.ucs_ref_number,
+        trackingNumber:
+          shipment.courier_tracking_number ||
+          shipment.franchise_cn_number ||
+          shipment.ucs_ref_number,
+        ucsRefNumber: shipment.ucs_ref_number,
         courier: courierName,
-        destination: shipment.destination_city || "",
+        origin: shipment.shipper_city || "",
+        destination: shipment.consignee_city || "",
+        serviceType: shipment.service_type || "",
         status: shipment.status,
         lastUpdate: lastEventTime,
         events:
@@ -124,7 +151,7 @@ export async function GET(req: Request) {
             ? formattedEvents
             : [
                 {
-                  timestamp: createdFormatted,
+                  timestamp: formatTimestamp(shipment.created_at),
                   status: shipment.status,
                   location: "Shipment created and booked.",
                 },
