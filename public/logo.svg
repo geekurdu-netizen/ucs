@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 70" width="150" height="70" role="img" aria-label="UCS Logo">
+  <style>
+    .ucs-wordmark {
+      font-family: 'Montserrat', 'Poppins', 'Arial Black', 'Helvetica Neue', sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      letter-spacing: -1.5px;
+      fill: #2B3459;
+    }
+  </style>
+  <text x="5" y="54" class="ucs-wordmark">UCS</text>
+  <circle cx="126.5" cy="48.5" r="5.5" fill="#EF151E" />
+</svg>
