@@ -7,7 +7,7 @@ export default function SeoJsonLd() {
     name: "Unilink Courier Solutions",
     alternateName: ["UCS", "UniLink Courier Solutions"],
     url: baseUrl,
-    logo: `${baseUrl}/logo.png`,
+    logo: `${baseUrl}/logo.svg`,
     email: "info@ucs.com.pk",
     telephone: "+923158022220",
     areaServed: {

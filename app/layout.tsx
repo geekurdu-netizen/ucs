@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.png",
+        url: "/logo.svg",
         alt: `${SITE.name} (${SITE.short}) Logo`,
       },
     ],
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: `${SITE.name} (${SITE.short}) | ${SITE.tagline}`,
     description:
       "Managed courier aggregation, shipment tracking, returns, and COD reconciliation across Pakistan.",
-    images: ["/logo.png"],
+    images: ["/logo.svg"],
   },
   robots: {
     index: true,
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: { icon: "/logo.png" },
+  icons: { icon: "/logo.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
