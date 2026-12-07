@@ -1,40 +1,26 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
 
-let cachedServiceClient: SupabaseClient | null = null;
+export function createServiceClient() {
+  const url =
+    process.env.SUPABASE_URL ||
+    process.env.UCS_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL;
 
-/**
- * Returns a server-side Supabase client using the Service Role key.
- * Do NOT import this file in Client Components ("use client").
- */
-export function getSupabaseServiceClient(): SupabaseClient {
-  if (cachedServiceClient) {
-    return cachedServiceClient;
-  }
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
+    process.env.UCS_SUPABASE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  const supabaseUrl =
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!url || !key) {
     throw new Error(
-      "Missing Supabase server configuration: set SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY."
+      "Missing Supabase environment variables (SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY)"
     );
   }
 
-  cachedServiceClient = createClient(supabaseUrl, serviceRoleKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-      detectSessionInUrl: false,
-    },
-    db: {
-      schema: "public",
-    },
+  return createClient(url, key, {
+    auth: { persistSession: false },
   });
-
-  return cachedServiceClient;
 }
-
-// Aliases in case app/api/track/route.ts uses a different import name
-export const createServiceClient = getSupabaseServiceClient;
-export const supabaseService = getSupabaseServiceClient;

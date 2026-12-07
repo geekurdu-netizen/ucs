@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
+import { createServiceClient } from "@/lib/supabase/service";
 
-const PORTAL_TRACK_URL = "https://app.ucs.com.pk/api/track";
+function formatTimestamp(input: string | null | undefined): string {
+  if (!input) return "";
+  const parsed = new Date(input);
+  if (Number.isNaN(parsed.getTime())) return String(input);
+  return parsed.toISOString().slice(0, 16).replace("T", " ");
+}
 
 export async function GET(req: Request) {
   try {
@@ -21,38 +27,106 @@ export async function GET(req: Request) {
       );
     }
 
-    const upstream = await fetch(
-      `${PORTAL_TRACK_URL}?number=${encodeURIComponent(rawNumber)}`,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-        },
-        cache: "no-store",
-      }
-    );
+    const supabase = createServiceClient();
 
-    const data = await upstream.json().catch(() => null);
+    const selectFields = `
+      id,
+      ucs_ref_number,
+      courier_tracking_number,
+      status,
+      created_at,
+      couriers (name, slug)
+    `;
 
-    if (!data) {
+    // Lookup by internal UCS ref first, then courier tracking number
+    let { data: shipment, error: shipmentError } = await supabase
+      .from("shipments")
+      .select(selectFields)
+      .eq("ucs_ref_number", rawNumber)
+      .maybeSingle();
+
+    if (!shipment && !shipmentError) {
+      const byCourier = await supabase
+        .from("shipments")
+        .select(selectFields)
+        .eq("courier_tracking_number", rawNumber)
+        .maybeSingle();
+
+      shipment = byCourier.data;
+      shipmentError = byCourier.error;
+    }
+
+    if (shipmentError) {
+      console.error("Track lookup error:", shipmentError);
       return NextResponse.json(
-        {
-          ok: false,
-          error: "Unable to retrieve tracking details right now. Please try again.",
-        },
-        { status: upstream.status || 502 }
+        { ok: false, error: "Unable to look up shipment right now." },
+        { status: 500 }
       );
     }
 
-    return NextResponse.json(data, { status: upstream.status });
+    if (!shipment) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Tracking number not found. Please check and try again.",
+        },
+        { status: 404 }
+      );
+    }
+
+    const { data: events, error: eventsError } = await supabase
+      .from("shipment_events")
+      .select("status, remarks, created_at")
+      .eq("shipment_id", shipment.id)
+      .order("created_at", { ascending: false });
+
+    if (eventsError) {
+      console.error("Shipment events lookup error:", eventsError);
+    }
+
+    const formattedEvents = (events || []).map((ev) => ({
+      timestamp: formatTimestamp(ev.created_at),
+      status: ev.status,
+      location: ev.remarks || "",
+    }));
+
+    const createdFormatted = formatTimestamp(shipment.created_at);
+    const lastEventTime =
+      formattedEvents.length > 0 ? formattedEvents[0].timestamp : createdFormatted;
+
+    const courierRel = Array.isArray(shipment.couriers)
+      ? shipment.couriers[0]
+      : shipment.couriers;
+    const courierName = courierRel?.name || "UCS Own Fleet";
+
+    return NextResponse.json({
+      ok: true,
+      data: {
+        trackingNumber: shipment.courier_tracking_number || shipment.ucs_ref_number,
+        courier: courierName,
+        status: shipment.status,
+        lastUpdate: lastEventTime,
+        events:
+          formattedEvents.length > 0
+            ? formattedEvents
+            : [
+                {
+                  timestamp: createdFormatted,
+                  status: shipment.status,
+                  location: "Shipment created and booked.",
+                },
+              ],
+      },
+    });
   } catch (err) {
-    console.error("Proxy /api/track error:", err);
+    console.error("Unhandled /api/track error:", err);
     return NextResponse.json(
       {
         ok: false,
-        error: "Unable to connect to tracking server. Please try again shortly.",
+        error:
+          "Tracking service configuration error. Please verify server settings and try again.",
       },
-      { status: 502 }
+      { status: 500 }
     );
   }
 }
