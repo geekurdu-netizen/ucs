@@ -33,9 +33,10 @@ export async function GET(req: Request) {
       id,
       ucs_ref_number,
       courier_tracking_number,
+      courier_id,
+      destination_city,
       status,
-      created_at,
-      couriers (name, slug)
+      created_at
     `;
 
     // Lookup by internal UCS ref first, then courier tracking number
@@ -77,6 +78,19 @@ export async function GET(req: Request) {
       );
     }
 
+    let courierName = "UCS Own Fleet";
+    if (shipment.courier_id) {
+      const { data: courier } = await supabase
+        .from("couriers")
+        .select("name")
+        .eq("id", shipment.courier_id)
+        .maybeSingle();
+
+      if (courier?.name) {
+        courierName = courier.name;
+      }
+    }
+
     const { data: events, error: eventsError } = await supabase
       .from("shipment_events")
       .select("status, remarks, created_at")
@@ -97,16 +111,12 @@ export async function GET(req: Request) {
     const lastEventTime =
       formattedEvents.length > 0 ? formattedEvents[0].timestamp : createdFormatted;
 
-    const courierRel = Array.isArray(shipment.couriers)
-      ? shipment.couriers[0]
-      : shipment.couriers;
-    const courierName = courierRel?.name || "UCS Own Fleet";
-
     return NextResponse.json({
       ok: true,
       data: {
         trackingNumber: shipment.courier_tracking_number || shipment.ucs_ref_number,
         courier: courierName,
+        destination: shipment.destination_city || "",
         status: shipment.status,
         lastUpdate: lastEventTime,
         events:
