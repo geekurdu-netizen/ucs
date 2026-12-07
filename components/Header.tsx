@@ -38,11 +38,11 @@ export default function Header() {
           : "bg-white"
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
         <Logo href={isHome ? "#top" : "/"} />
 
         <nav
-          className="hidden items-center gap-5 xl:gap-7 lg:flex"
+          className="hidden items-center gap-5 lg:flex"
           aria-label="Primary"
         >
           {NAV.map((n) => {
@@ -51,8 +51,8 @@ export default function Header() {
               <a
                 key={n.href}
                 href={getHref(n.href)}
-                className={`whitespace-nowrap shrink-0 text-[14px] xl:text-[15px] font-semibold transition ${
-                  active ? "text-ucsred" : "text-navy/75 hover:text-brand"
+                className={`whitespace-nowrap shrink-0 text-[13.5px] font-medium transition ${
+                  active ? "font-semibold text-ucsred" : "text-navy/75 hover:text-brand"
                 }`}
               >
                 {n.label}
@@ -66,21 +66,21 @@ export default function Header() {
             href={PORTAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 px-3.5 py-2 text-[14px] font-semibold text-navy transition hover:border-slate-300 hover:bg-mist"
+            className="whitespace-nowrap shrink-0 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-semibold text-navy transition hover:border-slate-300 hover:bg-mist"
           >
             Portal Login
           </a>
           <button
             type="button"
             onClick={() => open("Express Hub")}
-            className="whitespace-nowrap shrink-0 rounded-lg px-3 py-2 text-[14px] font-semibold text-navy transition hover:bg-mist"
+            className="whitespace-nowrap shrink-0 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold text-navy transition hover:bg-mist"
           >
             Franchise
           </button>
           <button
             type="button"
             onClick={() => open("Book A Demo")}
-            className="whitespace-nowrap shrink-0 rounded-lg bg-ucsred px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-ucsred-dark"
+            className="whitespace-nowrap shrink-0 rounded-lg bg-ucsred px-3.5 py-1.5 text-[13px] font-semibold text-white transition hover:bg-ucsred-dark"
           >
             Book A Demo
           </button>
@@ -93,7 +93,7 @@ export default function Header() {
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
         >
-          {menu ? <X /> : <Menu />}
+          {menu ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -106,7 +106,7 @@ export default function Header() {
                 key={n.href}
                 href={getHref(n.href)}
                 onClick={() => setMenu(false)}
-                className={`block py-3 text-base font-semibold ${
+                className={`block py-2.5 text-sm font-semibold ${
                   active ? "text-ucsred" : "text-navy"
                 }`}
               >
@@ -115,19 +115,19 @@ export default function Header() {
             );
           })}
 
-          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <a
               href={PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-navy"
+              className="rounded-lg border border-slate-300 py-2 text-center text-xs font-semibold text-navy"
             >
               Portal Login
             </a>
             <Link
               href="/express-hub"
               onClick={() => setMenu(false)}
-              className="rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-navy"
+              className="rounded-lg border border-slate-300 py-2 text-center text-xs font-semibold text-navy"
             >
               Express Hub
             </Link>
@@ -137,7 +137,7 @@ export default function Header() {
                 setMenu(false);
                 open("Book A Demo");
               }}
-              className="rounded-lg bg-ucsred py-2.5 text-sm font-semibold text-white"
+              className="rounded-lg bg-ucsred py-2 text-xs font-semibold text-white"
             >
               Book A Demo
             </button>

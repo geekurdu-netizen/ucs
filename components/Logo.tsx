@@ -11,17 +11,17 @@ export default function Logo({
   return (
     <a
       href={href}
-      className="flex items-center leading-none"
+      className="flex shrink-0 items-center leading-none"
       aria-label={`${SITE.name} home`}
     >
       <Image
-        src="/logo.svg"
+        src={light ? "/light-logo.svg" : "/logo.svg"}
         alt={SITE.name}
         width={1200}
         height={408}
         priority
         unoptimized
-        className="h-11 w-auto sm:h-12"
+        className="h-9 w-auto sm:h-10"
       />
     </a>
   );

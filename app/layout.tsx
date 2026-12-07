@@ -72,7 +72,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: { icon: "/logo.svg" },
+  icons: {
+    icon: [{ url: "/ucs%20favicon.png", type: "image/png" }],
+    shortcut: ["/ucs%20favicon.png"],
+    apple: [{ url: "/ucs%20favicon.png" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

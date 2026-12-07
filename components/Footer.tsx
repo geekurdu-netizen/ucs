@@ -43,7 +43,7 @@ export default function Footer() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.35fr] lg:px-8">
         <div>
-          <Logo light />
+          <Logo light href="/" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             A managed courier aggregation and e-commerce logistics company
             serving merchants and Express Hub partners across Pakistan.
