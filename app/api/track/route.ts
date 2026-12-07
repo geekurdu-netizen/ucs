@@ -29,65 +29,22 @@ export async function GET(req: Request) {
 
     const supabase = createServiceClient();
 
-    const selectFields = `
-      id,
-      ucs_ref_number,
-      courier_id,
-      courier_tracking_number,
-      franchise_cn_number,
-      status,
-      shipper_city,
-      consignee_city,
-      service_type,
-      created_at,
-      booked_at,
-      delivered_at,
-      updated_at
-    `;
+    const { data, error } = await supabase.rpc("get_public_shipment_tracking", {
+      p_number: rawNumber,
+    });
 
-    // 1. Match by ucs_ref_number
-    let { data: shipment, error: shipmentError } = await supabase
-      .from("shipments")
-      .select(selectFields)
-      .eq("ucs_ref_number", rawNumber)
-      .maybeSingle();
-
-    // 2. Match by courier_tracking_number
-    if (!shipment && !shipmentError) {
-      const byCourier = await supabase
-        .from("shipments")
-        .select(selectFields)
-        .eq("courier_tracking_number", rawNumber)
-        .maybeSingle();
-
-      shipment = byCourier.data;
-      shipmentError = byCourier.error;
-    }
-
-    // 3. Match by franchise_cn_number
-    if (!shipment && !shipmentError) {
-      const byFranchise = await supabase
-        .from("shipments")
-        .select(selectFields)
-        .eq("franchise_cn_number", rawNumber)
-        .maybeSingle();
-
-      shipment = byFranchise.data;
-      shipmentError = byFranchise.error;
-    }
-
-    if (shipmentError) {
-      console.error("Track lookup error:", shipmentError);
+    if (error) {
+      console.error("RPC track lookup error:", error);
       return NextResponse.json(
         {
           ok: false,
-          error: `Lookup error: ${shipmentError.message}`,
+          error: `Lookup error: ${error.message}`,
         },
         { status: 500 }
       );
     }
 
-    if (!shipment) {
+    if (!data) {
       return NextResponse.json(
         {
           ok: false,
@@ -97,62 +54,37 @@ export async function GET(req: Request) {
       );
     }
 
-    let courierName = "UCS Own Fleet";
-    if (shipment.courier_id) {
-      const { data: courier } = await supabase
-        .from("couriers")
-        .select("name")
-        .eq("id", shipment.courier_id)
-        .maybeSingle();
-
-      if (courier?.name) {
-        courierName = courier.name;
-      }
-    }
-
-    const { data: events, error: eventsError } = await supabase
-      .from("shipment_events")
-      .select("status, remarks, created_at")
-      .eq("shipment_id", shipment.id)
-      .order("created_at", { ascending: false });
-
-    if (eventsError) {
-      console.error("Shipment events lookup error:", eventsError);
-    }
-
-    const formattedEvents = (events || []).map((ev) => ({
+    const rawEvents = Array.isArray(data.events) ? data.events : [];
+    const formattedEvents = rawEvents.map((ev: any) => ({
       timestamp: formatTimestamp(ev.created_at),
       status: ev.status,
       location: ev.remarks || "",
     }));
 
-    const fallbackTimestamp = formatTimestamp(
-      shipment.updated_at || shipment.booked_at || shipment.created_at
+    const fallbackTime = formatTimestamp(
+      data.updatedAt || data.bookedAt || data.createdAt
     );
     const lastEventTime =
-      formattedEvents.length > 0 ? formattedEvents[0].timestamp : fallbackTimestamp;
+      formattedEvents.length > 0 ? formattedEvents[0].timestamp : fallbackTime;
 
     return NextResponse.json({
       ok: true,
       data: {
-        trackingNumber:
-          shipment.courier_tracking_number ||
-          shipment.franchise_cn_number ||
-          shipment.ucs_ref_number,
-        ucsRefNumber: shipment.ucs_ref_number,
-        courier: courierName,
-        origin: shipment.shipper_city || "",
-        destination: shipment.consignee_city || "",
-        serviceType: shipment.service_type || "",
-        status: shipment.status,
+        trackingNumber: data.trackingNumber,
+        ucsRefNumber: data.ucsRefNumber,
+        courier: data.courier || "UCS Own Fleet",
+        origin: data.origin || "",
+        destination: data.destination || "",
+        serviceType: data.serviceType || "",
+        status: data.status,
         lastUpdate: lastEventTime,
         events:
           formattedEvents.length > 0
             ? formattedEvents
             : [
                 {
-                  timestamp: formatTimestamp(shipment.created_at),
-                  status: shipment.status,
+                  timestamp: formatTimestamp(data.createdAt),
+                  status: data.status,
                   location: "Shipment created and booked.",
                 },
               ],
