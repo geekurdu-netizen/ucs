@@ -5,7 +5,7 @@
       font-weight: 900;
       font-size: 52px;
       letter-spacing: -1.5px;
-      fill: #FFFFFF;
+      fill: #2B3459;
     }
   </style>
   <text x="5" y="54" class="ucs-wordmark">UCS</text>
