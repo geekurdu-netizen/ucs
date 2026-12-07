@@ -59,7 +59,10 @@ export async function GET(req: Request) {
     if (shipmentError) {
       console.error("Track lookup error:", shipmentError);
       return NextResponse.json(
-        { ok: false, error: "Unable to look up shipment right now." },
+        {
+          ok: false,
+          error: `Lookup error: ${shipmentError.message}`,
+        },
         { status: 500 }
       );
     }
@@ -118,13 +121,12 @@ export async function GET(req: Request) {
               ],
       },
     });
-  } catch (err) {
+  } catch (err: any) {
     console.error("Unhandled /api/track error:", err);
     return NextResponse.json(
       {
         ok: false,
-        error:
-          "Tracking service configuration error. Please verify server settings and try again.",
+        error: `Tracking service error: ${err?.message || "Please verify server settings and try again."}`,
       },
       { status: 500 }
     );
