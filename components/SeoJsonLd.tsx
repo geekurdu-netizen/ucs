@@ -5,7 +5,11 @@ export default function SeoJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Unilink Courier Solutions",
-    alternateName: ["UCS", "UniLink Courier Solutions"],
+    alternateName: [
+      "UCS",
+      "UniLink Courier Solutions",
+      "UCS Courier Pakistan",
+    ],
     url: baseUrl,
     logo: `${baseUrl}/logo.svg`,
     email: "info@ucs.com.pk",
@@ -40,7 +44,7 @@ export default function SeoJsonLd() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Managed Courier Aggregation & E-Commerce Logistics",
+    name: "Courier Aggregation, Cash on Delivery (COD) & Multi-Courier Tracking in Pakistan",
     provider: {
       "@type": "Organization",
       name: "Unilink Courier Solutions",
@@ -51,13 +55,23 @@ export default function SeoJsonLd() {
       name: "Pakistan",
     },
     serviceType: [
+      "Courier Company in Pakistan",
       "Courier Aggregation",
-      "Courier Allocation",
-      "Shipment Monitoring",
-      "Returns Management",
+      "Cash on Delivery (COD)",
       "COD Reconciliation",
+      "Multi-Courier Shipment Tracking",
+      "TCS, PostEx, CallCourier & Leopards Coordination",
+      "Returns Management",
       "Express Hub Franchise",
     ],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Unilink Courier Solutions (UCS)",
+    url: baseUrl,
+    inLanguage: "en-PK",
   };
 
   return (
@@ -69,6 +83,10 @@ export default function SeoJsonLd() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
     </>
   );
