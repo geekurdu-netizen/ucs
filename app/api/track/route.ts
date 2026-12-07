@@ -1,71 +1,121 @@
 import { NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 
+function formatTimestamp(input: string | null | undefined): string {
+  if (!input) return "";
+  const parsed = new Date(input);
+  if (Number.isNaN(parsed.getTime())) return String(input);
+  return parsed.toISOString().slice(0, 16).replace("T", " ");
+}
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const number = url.searchParams.get("number")?.trim();
-  
-  if (!number) {
-    return NextResponse.json({ ok: false, error: "Missing tracking number" }, { status: 400 });
+  const rawNumber = url.searchParams.get("number")?.trim();
+
+  if (!rawNumber) {
+    return NextResponse.json(
+      { ok: false, error: "Missing tracking number" },
+      { status: 400 }
+    );
+  }
+
+  // Basic sanity guard against overly long or filter-breaking strings
+  if (rawNumber.length > 100) {
+    return NextResponse.json(
+      { ok: false, error: "Invalid tracking number" },
+      { status: 400 }
+    );
   }
 
   const supabase = createServiceClient();
 
-  // 1. Search for the shipment in Supabase by internal reference or courier tracking number
-  const { data: shipment, error: shipmentError } = await supabase
+  const selectFields = `
+    id,
+    ucs_ref_number,
+    courier_tracking_number,
+    status,
+    created_at,
+    couriers (name, slug)
+  `;
+
+  // Lookup by internal UCS ref first, then courier tracking number
+  let { data: shipment, error: shipmentError } = await supabase
     .from("shipments")
-    .select(`
-      id,
-      ucs_ref_number,
-      courier_tracking_number,
-      status,
-      created_at,
-      couriers (name, slug)
-    `)
-    .or(`ucs_ref_number.eq.${number},courier_tracking_number.eq.${number}`)
+    .select(selectFields)
+    .eq("ucs_ref_number", rawNumber)
     .maybeSingle();
 
-  if (shipmentError || !shipment) {
+  if (!shipment && !shipmentError) {
+    const byCourier = await supabase
+      .from("shipments")
+      .select(selectFields)
+      .eq("courier_tracking_number", rawNumber)
+      .maybeSingle();
+
+    shipment = byCourier.data;
+    shipmentError = byCourier.error;
+  }
+
+  if (shipmentError) {
+    console.error("Track lookup error:", shipmentError);
     return NextResponse.json(
-      { ok: false, error: "Tracking number not found. Please check and try again." },
+      { ok: false, error: "Unable to look up shipment right now." },
+      { status: 500 }
+    );
+  }
+
+  if (!shipment) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Tracking number not found. Please check and try again.",
+      },
       { status: 404 }
     );
   }
 
-  // 2. Fetch tracking/timeline events for this shipment
-  const { data: events } = await supabase
+  const { data: events, error: eventsError } = await supabase
     .from("shipment_events")
     .select("status, remarks, created_at")
     .eq("shipment_id", shipment.id)
     .order("created_at", { ascending: false });
 
-  // 3. Format timeline events for the tracker frontend
-  const formattedEvents = (events || []).map((ev: any) => ({
-    timestamp: new Date(ev.created_at).toISOString().slice(0, 16).replace("T", " "),
+  if (eventsError) {
+    console.error("Shipment events lookup error:", eventsError);
+  }
+
+  const formattedEvents = (events || []).map((ev) => ({
+    timestamp: formatTimestamp(ev.created_at),
     status: ev.status,
-    location: ev.remarks || ""
+    location: ev.remarks || "",
   }));
 
-  const lastEventTime = formattedEvents.length > 0 
-    ? formattedEvents[0].timestamp 
-    : new Date(shipment.created_at).toISOString().slice(0, 16).replace("T", " ");
+  const createdFormatted = formatTimestamp(shipment.created_at);
+  const lastEventTime =
+    formattedEvents.length > 0 ? formattedEvents[0].timestamp : createdFormatted;
 
-  const courierName = (shipment.couriers as any)?.name || "UCS Own Fleet";
+  const courierRel = Array.isArray(shipment.couriers)
+    ? shipment.couriers[0]
+    : shipment.couriers;
+  const courierName = courierRel?.name || "UCS Own Fleet";
 
-  return NextResponse.json({ 
-    ok: true, 
+  return NextResponse.json({
+    ok: true,
     data: {
       trackingNumber: shipment.courier_tracking_number || shipment.ucs_ref_number,
       courier: courierName,
       status: shipment.status,
       lastUpdate: lastEventTime,
-      events: formattedEvents.length > 0 ? formattedEvents : [
-        {
-          timestamp: new Date(shipment.created_at).toISOString().slice(0, 16).replace("T", " "),
-          status: shipment.status,
-          location: "Shipment created and booked."
-        }
-      ]
-    }
+      events:
+        formattedEvents.length > 0
+          ? formattedEvents
+          : [
+              {
+                timestamp: createdFormatted,
+                status: shipment.status,
+                location: "Shipment created and booked.",
+              },
+            ],
+    },
   });
 }
