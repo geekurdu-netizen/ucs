@@ -1,27 +1,31 @@
+import { Building2, MessageSquare, Network, ShoppingBag, Store } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+
 const who = [
-  ["Small and medium e-commerce businesses", "Professional delivery operations without building a logistics team."],
-  ["Direct-to-consumer brands and online retailers", "Consistent delivery performance behind your brand."],
-  ["Social-commerce businesses and independent sellers", "Reliable shipping and clear cash settlement as you grow."],
-  ["Merchants managing multiple courier companies", "One point of contact and one set of records instead of many."],
-  ["Enterprises", "Better oversight of outsourced delivery operations."],
-];
+  [Store, "Small and medium e-commerce businesses", "Professional delivery operations without building a logistics team."],
+  [ShoppingBag, "Direct-to-consumer brands and online retailers", "Consistent delivery performance behind your brand."],
+  [MessageSquare, "Social-commerce businesses and independent sellers", "Reliable shipping and clear cash settlement as you grow."],
+  [Network, "Merchants managing multiple courier companies", "One point of contact and one set of records instead of many."],
+  [Building2, "Enterprises", "Better oversight of outsourced delivery operations."],
+] as const;
 
 export default function WhoWeServe() {
   return (
-    <section id="who-we-serve" className="bg-mist">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-28">
-        <div>
-          <h2 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Built for merchants who ship every day.</h2>
-          <p className="mt-5 max-w-md text-lg text-slate2">Flexible, scalable and professionally managed delivery operations, for sellers at every stage.</p>
+    <section id="who-we-serve" className="section">
+      <div className="container-x grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="self-center md:col-span-2 lg:col-span-1 lg:pr-6">
+          <SectionHeading eyebrow="Who we serve" title="Built for merchants who ship every day.">
+            Flexible, scalable and professionally managed delivery operations, for
+            sellers at every stage.
+          </SectionHeading>
         </div>
-        <ul className="divide-y divide-slate-300/70 border-y border-slate-300/70">
-          {who.map(([t, d]) => (
-            <li key={t} className="grid gap-1 py-6 sm:grid-cols-2 sm:gap-8">
-              <h3 className="font-display text-lg font-bold">{t}</h3>
-              <p className="text-slate2">{d}</p>
-            </li>
-          ))}
-        </ul>
+        {who.map(([Icon, t, d]) => (
+          <article key={t} className="card card-hover">
+            <Icon size={28} strokeWidth={1.6} className="text-brand" />
+            <h3 className="mt-5 font-display text-lg font-bold leading-snug">{t}</h3>
+            <p className="mt-2 leading-relaxed text-slate2">{d}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

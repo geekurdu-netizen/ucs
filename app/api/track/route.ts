@@ -38,7 +38,7 @@ export async function GET(req: Request) {
       return NextResponse.json(
         {
           ok: false,
-          error: `Lookup error: ${error.message}`,
+          error: "Tracking is temporarily unavailable. Please try again shortly.",
         },
         { status: 500 }
       );
@@ -95,7 +95,7 @@ export async function GET(req: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: `Tracking service error: ${err?.message || "Please verify server settings and try again."}`,
+        error: "Tracking is temporarily unavailable. Please try again shortly.",
       },
       { status: 500 }
     );

@@ -1,5 +1,7 @@
 "use client";
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import { useDemo } from "./DemoModal";
 
 const steps = [
   ["Merchant orders", "Your confirmed orders reach UCS."],
@@ -12,24 +14,31 @@ const steps = [
 ];
 
 export default function HowItWorks() {
+  const { open } = useDemo();
   return (
-    <section id="how-it-works" className="bg-mist">
-      <div className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
-        <h2 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-          Every delivery, followed to the last link.
-        </h2>
-        <ol className="relative mt-16 grid gap-10 lg:grid-cols-7 lg:gap-5">
-          <motion.div aria-hidden className="absolute left-[7px] top-2 hidden h-[2px] w-full origin-left bg-ucsred lg:block lg:left-0 lg:right-0"
-            initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: "-15%" }} transition={{ duration: 1.6, ease: "easeInOut" }} />
-          <div aria-hidden className="absolute bottom-2 left-[7px] top-2 w-[2px] bg-ucsred/40 lg:hidden" />
+    <section id="how-it-works" className="section">
+      <div className="container-x">
+        <SectionHeading center eyebrow="How it works" title="Every delivery, followed to the last link." />
+        <ol className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([t, d], i) => (
-            <li key={t} className="relative pl-9 lg:pl-0 lg:pt-10">
-              <motion.span className="absolute left-0 top-1 h-4 w-4 rounded-full border-[3px] border-ucsred bg-white lg:top-0"
-                initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-15%" }} transition={{ delay: 0.2 + i * 0.2 }} />
-              <h3 className="font-display text-lg font-bold leading-snug">{t}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-slate2">{d}</p>
+            <li key={t} className="border-t-2 border-line pt-6">
+              <span className="font-display text-sm font-extrabold text-brand">
+                Step {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-bold leading-snug">{t}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate2">{d}</p>
             </li>
           ))}
+          <li className="rounded-xl bg-navy p-6 text-white">
+            <h3 className="font-display text-lg font-bold leading-snug">See it with your own orders</h3>
+            <button
+              type="button"
+              onClick={() => open("Book A Demo")}
+              className="btn btn-primary mt-5 !px-4 !py-2.5 !text-sm"
+            >
+              Book A Demo <ArrowRight size={15} />
+            </button>
+          </li>
         </ol>
       </div>
     </section>

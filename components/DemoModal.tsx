@@ -4,7 +4,6 @@ import {
   useContext,
   useState,
   useCallback,
-  useEffect,
 } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,18 +14,11 @@ type Kind = "Book A Demo" | "Request Access" | "Express Hub";
 const Ctx = createContext<{ open: (k: Kind) => void }>({ open: () => {} });
 export const useDemo = () => useContext(Ctx);
 
-const SESSION_POPUP_KEY = "ucs_express_hub_popup_shown_v1";
 const FRANCHISE_EMAIL = "info@ucs.com.pk";
 const FRANCHISE_PHONE_RAW = "923214517420";
 const FRANCHISE_PHONE_DISPLAY = "+923214517420";
 
-export function DemoProvider({
-  children,
-  enableSessionPrompt = true,
-}: {
-  children: React.ReactNode;
-  enableSessionPrompt?: boolean;
-}) {
+export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [kind, setKind] = useState<Kind | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
     "idle"
@@ -37,55 +29,11 @@ export function DemoProvider({
     setState("idle");
     setErr("");
     setKind(k);
-    try {
-      sessionStorage.setItem(SESSION_POPUP_KEY, "1");
-    } catch {
-      // ignore storage restrictions
-    }
   }, []);
 
   const close = useCallback(() => {
     setKind(null);
   }, []);
-
-  // Trigger Express Hub popup at most once per session
-  useEffect(() => {
-    if (!enableSessionPrompt) return;
-    try {
-      if (sessionStorage.getItem(SESSION_POPUP_KEY)) return;
-    } catch {
-      return;
-    }
-
-    let triggered = false;
-    const triggerOnce = () => {
-      if (triggered || kind) return;
-      triggered = true;
-      try {
-        sessionStorage.setItem(SESSION_POPUP_KEY, "1");
-      } catch {
-        // ignore
-      }
-      setState("idle");
-      setErr("");
-      setKind("Express Hub");
-    };
-
-    const timer = window.setTimeout(triggerOnce, 12000);
-    const onScroll = () => {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollable > 0 && window.scrollY / scrollable >= 0.55) {
-        triggerOnce();
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [enableSessionPrompt, kind]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -155,7 +103,7 @@ export function DemoProvider({
               role="dialog"
               aria-modal="true"
               aria-label={kind}
-              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-panel sm:p-8"
+              className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border-t-4 border-ucsred bg-white p-6 shadow-panel sm:p-8"
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 12, opacity: 0 }}

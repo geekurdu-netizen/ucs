@@ -70,10 +70,10 @@ export default function PublicTrackingPage() {
   return (
     <>
       <Header />
-      <main className="relative min-h-[80vh] overflow-hidden bg-mist pb-20 pt-10">
-        <div className="grid-bg absolute inset-0 opacity-50" aria-hidden />
+      <main className="relative min-h-[80vh] overflow-hidden bg-mist pb-20 pt-12">
+        <div className="hero-bg absolute inset-x-0 top-0 h-72" aria-hidden />
 
-        <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="container-x relative">
           <Suspense
             fallback={
               <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm font-medium text-navy shadow-sm">
@@ -87,10 +87,10 @@ export default function PublicTrackingPage() {
           {/* Multi-Courier & COD Tracking SEO & Info Section */}
           <section
             aria-labelledby="multi-courier-heading"
-            className="mx-auto mt-14 max-w-6xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
+            className="mx-auto mt-14 max-w-6xl rounded-xl border border-line bg-white p-6 sm:p-10"
           >
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand">
+              <p className="eyebrow">
                 Multi-Courier & Cash on Delivery (COD) Visibility
               </p>
               <h2
@@ -116,7 +116,7 @@ export default function PublicTrackingPage() {
               {COURIERS.map((c) => (
                 <div
                   key={c.name}
-                  className="rounded-xl border border-slate-200/90 bg-mist/50 p-5"
+                  className="card card-hover !p-5"
                 >
                   <h3 className="font-display text-lg font-bold text-navy">
                     {c.name}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { SITE } from "@/lib/site";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 
 const cols = [
   [
@@ -36,13 +37,11 @@ const cols = [
 ] as const;
 
 export default function Footer() {
+  const contact = "inline-flex items-center gap-2.5 transition hover:text-white";
   return (
-    <footer
-      className="bg-navy-800 text-white"
-      style={{ backgroundColor: "#01102a" }}
-    >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.35fr] lg:px-8">
-        <div>
+    <footer className="border-t border-white/10 bg-[#010F27] text-white">
+      <div className="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.35fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Logo light href="/" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             A managed courier aggregation and e-commerce logistics company
@@ -51,17 +50,12 @@ export default function Footer() {
         </div>
         {cols.map(([h, links]) => (
           <div key={h}>
-            <h3 className="font-display text-base font-bold">{h}</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+            <h3 className="text-xs font-bold uppercase tracking-[0.16em]">{h}</h3>
+            <ul className="mt-5 space-y-3 text-sm text-white/65">
               {links.map(([l, href]) => (
                 <li key={l}>
                   {href.startsWith("http") ? (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition hover:text-white"
-                    >
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
                       {l}
                     </a>
                   ) : (
@@ -75,47 +69,33 @@ export default function Footer() {
           </div>
         ))}
         <div>
-          <h3 className="font-display text-base font-bold">Contact & Hubs</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em]">Contact &amp; Hubs</h3>
+          <ul className="mt-5 space-y-3 text-sm text-white/65">
             <li>
-              <a
-                href={`tel:${SITE.phoneTel}`}
-                className="transition hover:text-white"
-              >
-                {SITE.phoneDisplay}
+              <a href={`tel:${SITE.phoneTel}`} className={contact}>
+                <Phone size={15} className="shrink-0" /> {SITE.phoneDisplay}
               </a>
             </li>
             <li>
-              <a
-                href="tel:+923214517420"
-                className="transition hover:text-white"
-              >
-                Express Hub Desk: +923214517420
+              <a href={`tel:${SITE.franchisePhone}`} className={contact}>
+                <Phone size={15} className="shrink-0" /> <span>Express Hub Desk: <span className="whitespace-nowrap">{SITE.franchisePhoneDisplay}</span></span>
               </a>
             </li>
             <li>
-              <a
-                href="https://wa.me/923214517420"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition hover:text-white"
-              >
-                WhatsApp Franchise Desk
+              <a href={`https://wa.me/${SITE.franchiseWhatsapp}`} target="_blank" rel="noopener noreferrer" className={contact}>
+                <MessageCircle size={15} className="shrink-0" /> WhatsApp Franchise Desk
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="break-all transition hover:text-white"
-              >
-                {SITE.email}
+              <a href={`mailto:${SITE.email}`} className={`${contact} break-all`}>
+                <Mail size={15} className="shrink-0" /> {SITE.email}
               </a>
             </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-white/45 lg:px-8">
+        <p className="container-x py-6 text-xs text-white/45">
           © {new Date().getFullYear()} Unilink Courier Solutions (UCS). Bridging
           The Gaps.
         </p>

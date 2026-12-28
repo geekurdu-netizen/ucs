@@ -1,4 +1,5 @@
 import { ShieldCheck, ReceiptText, ScrollText } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const pkr = (n: number) => "PKR " + n.toLocaleString("en-PK");
 const rows = [
@@ -15,24 +16,24 @@ const points = [
 
 export default function Finance() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+    <section className="section bg-mist">
+      <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <h2 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Every rupee accounted for.</h2>
-          <p className="mt-5 max-w-lg text-lg text-slate2">
-            Multiple couriers mean multiple payment cycles. We keep them in one place so your books match your deliveries.
-          </p>
+          <SectionHeading eyebrow="COD and freight" title="Every rupee accounted for.">
+            Multiple couriers mean multiple payment cycles. We keep them in one
+            place so your books match your deliveries.
+          </SectionHeading>
           <ul className="mt-9 space-y-6">
             {points.map(([Icon, t, d]) => (
               <li key={t} className="flex gap-4">
-                <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand"><Icon size={20} /></span>
+                <span className="icon-tile"><Icon size={21} /></span>
                 <div><h3 className="font-display text-lg font-bold">{t}</h3><p className="text-slate2">{d}</p></div>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel">
+        <div className="overflow-hidden rounded-xl border border-line bg-white shadow-panel">
           <div className="flex items-center justify-between border-b border-slate-100 bg-mist px-5 py-3">
             <span className="text-sm font-bold">COD settlement</span>
             <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate2 ring-1 ring-slate-200">Illustrative preview</span>

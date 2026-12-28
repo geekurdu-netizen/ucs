@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { DemoProvider } from "@/components/DemoModal";
@@ -7,13 +7,13 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 
 const BASE_URL = "https://www.ucs.com.pk";
 
-const display = Bricolage_Grotesque({
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Manrope({
+const body = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",

@@ -4,8 +4,6 @@ import Link from "next/link";
 import {
   MapPin,
   TrendingUp,
-  ShieldCheck,
-  Zap,
   CheckCircle2,
   PhoneCall,
   MessageCircle,
@@ -74,10 +72,10 @@ const PITCH_GEMS = [
 
 export default function ExpressHubClient() {
   const { open } = useDemo();
-  const [dailyParcels, setDailyParcels] = useState(400);
-  const [marginPerParcel, setMarginPerParcel] = useState(45);
-  const [monthlyOpex, setMonthlyOpex] = useState(110000);
-  const [setupCapex, setSetupCapex] = useState(350000);
+  const [dailyParcels, setDailyParcels] = useState(150);
+  const [marginPerParcel, setMarginPerParcel] = useState(30);
+  const [monthlyOpex, setMonthlyOpex] = useState(90000);
+  const [setupCapex, setSetupCapex] = useState(400000);
 
   const workingDays = 27;
   const monthlyParcels = dailyParcels * workingDays;
@@ -91,18 +89,18 @@ export default function ExpressHubClient() {
       <Header />
 
       {/* Hero */}
-      <section className="border-b border-slate-200/80 bg-gradient-to-b from-mist/80 to-white py-16 lg:py-20">
+      <section className="hero-bg py-16 text-white lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.25fr_0.75fr] lg:px-8">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-ucsred/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-ucsred">
-              <Zap size={14} /> UCS Express Hub Franchise Program
-            </span>
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">
+            <p className="eyebrow !text-white/70">
+              UCS Express Hub Franchise Program
+            </p>
+            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
               Build a high-repeat parcel hub on UCS rails—without building the tech.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate2 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
               Turn local e-commerce shipping demand into a structured, scalable{" "}
-              <strong className="text-navy">UCS Express Hub</strong>. You focus on
+              <strong className="text-white">UCS Express Hub</strong>. You focus on
               local execution, merchant relationships, and territory volume while UCS
               powers multi-courier coordination, tracking, returns, and COD
               reconciliation.
@@ -112,7 +110,7 @@ export default function ExpressHubClient() {
               <button
                 type="button"
                 onClick={() => open("Express Hub")}
-                className="inline-flex items-center gap-2 rounded-lg bg-ucsred px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-ucsred-dark"
+                className="btn btn-primary"
               >
                 Apply for an Express Hub <ArrowRight size={17} />
               </button>
@@ -120,14 +118,14 @@ export default function ExpressHubClient() {
                 href="https://wa.me/923214517420?text=Assalam-o-Alaikum%2C%20I%20want%20details%20about%20the%20UCS%20Express%20Hub%20franchise."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3.5 text-[15px] font-semibold text-navy transition hover:bg-mist"
+                className="btn btn-ghost"
               >
-                <MessageCircle size={17} className="text-emerald-600" /> WhatsApp
+                <MessageCircle size={17} className="text-emerald-400" /> WhatsApp
                 +923214517420
               </a>
               <Link
                 href="/track"
-                className="px-2 py-2 text-sm font-semibold text-brand hover:underline"
+                className="px-2 py-2 text-sm font-semibold text-white/80 hover:text-white hover:underline"
               >
                 Live Shipment Tracking →
               </Link>
@@ -135,7 +133,7 @@ export default function ExpressHubClient() {
           </div>
 
           {/* Direct Franchise Desk Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-panel">
+          <div className="rounded-xl border-t-4 border-ucsred bg-white p-7 text-navy shadow-panel">
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-brand">
               <MapPin size={16} /> Territory & Franchise Desk
             </div>
@@ -171,12 +169,12 @@ export default function ExpressHubClient() {
       </section>
 
       {/* Tiers */}
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <section className="section container-x">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">
+          <p className="eyebrow">
             Partnership Models
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+          <h2 className="h-section mt-4">
             Three Express Hub models built for different capital & scale levels
           </h2>
         </div>
@@ -185,10 +183,10 @@ export default function ExpressHubClient() {
           {TIERS.map((t) => (
             <div
               key={t.name}
-              className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
+              className={`flex flex-col justify-between rounded-xl border p-6 sm:p-7 ${
                 t.featured
-                  ? "border-ucsred bg-navy text-white shadow-panel"
-                  : "border-slate-200 bg-white text-navy"
+                  ? "border-navy bg-navy text-white shadow-panel"
+                  : "border-line bg-white text-navy"
               }`}
             >
               <div>
@@ -246,9 +244,9 @@ export default function ExpressHubClient() {
       </section>
 
       {/* Interactive ROI & Break-Even Estimator */}
-      <section className="border-y border-slate-200/80 bg-mist/60 py-16">
+      <section className="section bg-mist">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
               <TrendingUp size={16} /> Interactive Unit Economics Estimator
             </div>
@@ -320,7 +318,7 @@ export default function ExpressHubClient() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl bg-navy p-6 text-white shadow-panel sm:p-8">
+          <div className="flex flex-col justify-between rounded-xl bg-navy p-6 text-white shadow-panel sm:p-8">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
                 <Building2 size={15} /> Illustrative Projection
@@ -375,13 +373,13 @@ export default function ExpressHubClient() {
       </section>
 
       {/* Marketing & Growth Gems for Franchisees */}
-      <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <section className="section container-x">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand">
-              <ShieldCheck size={15} /> Partner Growth Playbook
+            <p className="eyebrow">
+              Partner Growth Playbook
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+            <h2 className="h-section mt-4 max-w-2xl">
               How top Express Hub operators win merchants fast
             </h2>
           </div>
@@ -397,7 +395,7 @@ export default function ExpressHubClient() {
           {PITCH_GEMS.map((g, idx) => (
             <div
               key={g.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6"
+              className="card card-hover"
             >
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand/10 text-xs font-extrabold text-brand">
                 0{idx + 1}

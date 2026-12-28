@@ -4,15 +4,39 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { @apply bg-white text-navy antialiased; font-family: var(--font-body), system-ui, sans-serif; }
-:focus-visible { outline: 2px solid #0A4D9D; outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid #1D6FD0; outline-offset: 3px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-.grid-bg {
+
+@layer components {
+  .container-x { @apply mx-auto max-w-7xl px-5 lg:px-8; }
+  .section { @apply py-20 lg:py-24; }
+  .eyebrow { @apply inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-ucsred before:h-0.5 before:w-6 before:bg-current before:content-['']; }
+  .h-section { @apply font-display text-3xl font-bold leading-[1.15] tracking-tight sm:text-[2.6rem]; }
+  .lead { @apply text-base leading-relaxed text-slate2 sm:text-lg; }
+  .card { @apply rounded-xl border border-line bg-white p-7; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift; }
+  .icon-tile { @apply grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold transition disabled:opacity-60; }
+  .btn-primary { @apply bg-ucsred text-white hover:bg-ucsred-dark; }
+  .btn-navy { @apply bg-navy text-white hover:bg-brand; }
+  .btn-outline { @apply border border-line bg-white text-navy hover:border-brand hover:text-brand; }
+  .btn-ghost { @apply border border-white/25 text-white hover:border-white/60 hover:bg-white/10; }
+}
+
+.hero-bg {
+  background-color: #021837;
   background-image:
-    linear-gradient(to right, rgba(10,77,157,.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10,77,157,.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
+    radial-gradient(60% 70% at 85% 20%, rgba(10,77,157,.65), transparent 70%),
+    radial-gradient(40% 50% at 5% 100%, rgba(10,77,157,.35), transparent 70%);
+}
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 70% at 60% 30%, #000 20%, transparent 75%);
 }

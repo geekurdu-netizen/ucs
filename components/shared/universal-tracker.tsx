@@ -69,14 +69,14 @@ export function UniversalTracker({ role }: { role: "public" | "admin" }) {
   return (
     <div
       data-tracker-role={role}
-      className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-panel"
+      className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-line bg-white shadow-panel"
     >
       {/* Header section of the tracker */}
-      <div className="bg-navy px-6 py-10 text-center sm:px-12">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      <div className="border-t-4 border-ucsred px-6 py-10 text-center sm:px-12">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
           Track Your Shipment
         </h1>
-        <p className="mt-2 text-sm text-white/75">
+        <p className="mt-2 text-sm text-slate2">
           Track UCS reference numbers and partner courier consignment numbers
           across Pakistan in one place.
         </p>
@@ -89,17 +89,18 @@ export function UniversalTracker({ role }: { role: "public" | "admin" }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="e.g. UCS-12345678 or courier CN"
-            className="flex-1 rounded-lg border-0 px-4 py-3.5 text-navy outline-none ring-2 ring-transparent transition focus:ring-ucsred"
+            aria-label="Tracking or reference number"
+            className="flex-1 rounded-md border border-line bg-mist px-4 py-3.5 text-navy outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
           />
           <button
             disabled={loading || !query.trim()}
-            className="rounded-lg bg-ucsred px-8 py-3.5 font-semibold text-white shadow-lg shadow-ucsred/25 transition hover:bg-ucsred-dark disabled:opacity-60"
+            className="btn btn-primary !px-8"
           >
             {loading ? "Tracking..." : "Track Shipment"}
           </button>
         </form>
         {err && (
-          <p className="mt-4 rounded-lg bg-white/10 py-2 text-sm font-semibold text-ucsred">
+          <p role="alert" className="mx-auto mt-4 max-w-2xl rounded-md bg-ucsred/10 px-3 py-2.5 text-sm font-semibold text-ucsred-dark">
             {err}
           </p>
         )}
@@ -107,7 +108,7 @@ export function UniversalTracker({ role }: { role: "public" | "admin" }) {
 
       {/* Results section */}
       {result && (
-        <div className="p-6 sm:p-10">
+        <div className="border-t border-line p-6 sm:p-10">
           <div className="grid grid-cols-2 gap-4 rounded-xl border border-slate-100 bg-mist p-5 sm:grid-cols-4">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate2">
