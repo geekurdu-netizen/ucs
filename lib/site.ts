@@ -1,5 +1,6 @@
 export const SITE = {
-  name: "Unilink Courier Solutions",
+  name: "UniLink Courier Solutions",
+  legalName: "UniLink Courier Solutions (PVT) Ltd.",
   short: "UCS",
   tagline: "Bridging The Gaps",
   phoneDisplay: "+92 315 8022220",
@@ -11,6 +12,7 @@ export const SITE = {
   email: "info@ucs.com.pk",
   portalUrl: "https://app.ucs.com.pk",
   ustackUrl: "https://ustack.ucs.com.pk",
+  studioUrl: "https://studio.ucs.com.pk",
   city: "Pakistan",
 };
 

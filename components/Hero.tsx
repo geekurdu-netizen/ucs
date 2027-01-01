@@ -28,7 +28,7 @@ export default function Hero() {
             One management layer for every courier you use.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            Unilink Courier Solutions connects merchants and courier partners
+            UniLink Courier Solutions connects merchants and courier partners
             through one coordinated framework. We allocate each shipment, follow
             it to the last link, handle exceptions and returns, and reconcile
             every COD rupee.

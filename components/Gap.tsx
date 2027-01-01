@@ -18,7 +18,7 @@ export default function Gap() {
           eyebrow="The challenge"
           title="When one link in the chain breaks, the delivery breaks with it."
         >
-          Unilink Courier Solutions brings these disconnected activities under one
+          UniLink Courier Solutions brings these disconnected activities under one
           coordinated management framework, so logistics becomes easier to control
           and more transparent.
         </SectionHeading>

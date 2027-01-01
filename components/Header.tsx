@@ -1,10 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Boxes, Mail, Menu, PackageSearch, Phone, UserRound, X } from "lucide-react";
+import { Mail, Menu, Phone, X } from "lucide-react";
 import Logo from "./Logo";
 import { NAV, SITE } from "@/lib/site";
 import { useDemo } from "./DemoModal";
+
+const SITES = [
+  ["Website", "/"],
+  ["U-Stack", SITE.ustackUrl],
+  ["Digital Studio", SITE.studioUrl],
+  ["Portal", SITE.portalUrl],
+] as const;
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,9 +34,10 @@ export default function Header() {
 
   return (
     <>
-      <div id="top" className="hidden bg-navy text-[12.5px] font-medium text-white/70 md:block">
-        <div className="container-x flex h-9 items-center justify-between">
-          <div className="flex items-center gap-6">
+      {/* The same strip as on U-Stack and Digital Studio, linking the UCS sites. */}
+      <div id="top" className="bg-navy text-[12.5px] font-medium text-white/70">
+        <div className="container-x flex min-h-9 items-center justify-between gap-6">
+          <div className="hidden items-center gap-6 md:flex">
             <a href={`tel:${SITE.phoneTel}`} className={util}>
               <Phone size={13} /> {SITE.phoneDisplay}
             </a>
@@ -37,17 +45,20 @@ export default function Header() {
               <Mail size={13} /> {SITE.email}
             </a>
           </div>
-          <div className="flex items-center gap-6">
-            <a href={SITE.ustackUrl} className={util}>
-              <Boxes size={13} /> U-Stack for Sellers
-            </a>
-            <a href="/track" className={util}>
-              <PackageSearch size={13} /> Track Shipment
-            </a>
-            <a href={SITE.portalUrl} target="_blank" rel="noopener noreferrer" className={util}>
-              <UserRound size={13} /> Portal Login
-            </a>
-          </div>
+          <nav aria-label="UCS sites" className="flex gap-4 sm:gap-6">
+            {SITES.map(([name, href]) => (
+              <a
+                key={name}
+                href={href}
+                aria-current={name === "Website" ? "true" : undefined}
+                className={`whitespace-nowrap border-b-2 py-2 transition hover:text-white ${
+                  name === "Website" ? "border-ucsred text-white" : "border-transparent"
+                }`}
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
 
@@ -123,6 +134,9 @@ export default function Header() {
             ))}
             <a href={SITE.ustackUrl} className="block border-b border-line py-3 text-[15px] font-semibold text-navy">
               U-Stack for Sellers
+            </a>
+            <a href={SITE.studioUrl} className="block border-b border-line py-3 text-[15px] font-semibold text-navy">
+              Digital Studio
             </a>
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <a
