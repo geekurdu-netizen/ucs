@@ -2,7 +2,7 @@ export const SITE = {
   name: "UniLink Courier Solutions",
   legalName: "UniLink Courier Solutions (PVT) Ltd.",
   short: "UCS",
-  tagline: "Bridging The Gaps",
+  tagline: "Bridging Broken Links",
   phoneDisplay: "+92 315 8022220",
   phoneTel: "+923158022220",
   whatsapp: "923158022220",
