@@ -4,7 +4,7 @@ export default function SeoJsonLd() {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Unilink Courier Solutions",
+    name: "UniLink Courier Solutions",
     alternateName: [
       "UCS",
       "UniLink Courier Solutions",
@@ -47,7 +47,7 @@ export default function SeoJsonLd() {
     name: "Courier Aggregation, Cash on Delivery (COD) & Multi-Courier Tracking in Pakistan",
     provider: {
       "@type": "Organization",
-      name: "Unilink Courier Solutions",
+      name: "UniLink Courier Solutions",
       url: baseUrl,
     },
     areaServed: {
@@ -69,7 +69,7 @@ export default function SeoJsonLd() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Unilink Courier Solutions (UCS)",
+    name: "UniLink Courier Solutions (UCS)",
     url: baseUrl,
     inLanguage: "en-PK",
   };

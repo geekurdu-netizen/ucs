@@ -204,7 +204,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
                   <p className="text-[15px] leading-relaxed text-slate2">
                     {isFranchise
                       ? `Thank you for your Express Hub application. Our partnerships desk (${FRANCHISE_EMAIL}) will review your territory and reach out shortly.`
-                      : "Thank you for reaching out to Unilink Courier Solutions. A member of our commercial team will review your requirements and contact you within one business day."}
+                      : "Thank you for reaching out to UniLink Courier Solutions. A member of our commercial team will review your requirements and contact you within one business day."}
                   </p>
 
                   <div className="mt-8 border-t border-slate-100 pt-6">

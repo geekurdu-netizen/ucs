@@ -13,7 +13,7 @@ export default function About() {
         <div>
           <SectionHeading eyebrow="About UCS" title="Bridging all the links to form a seamless logistics chain." />
           <p className="lead mt-5">
-            At Unilink Courier Solutions (UCS), we believe logistics works best
+            At UniLink Courier Solutions (UCS), we believe logistics works best
             when every link in the delivery chain is connected, coordinated and
             working toward a common goal. We are building a managed courier
             aggregation and e-commerce logistics management company that brings

@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name} (${SITE.short})`,
   },
   description:
-    "Unilink Courier Solutions is a managed courier aggregation and e-commerce logistics company in Pakistan. One coordinated framework for courier allocation, shipment monitoring, returns and COD reconciliation.",
+    "UniLink Courier Solutions is a managed courier aggregation and e-commerce logistics company in Pakistan. One coordinated framework for courier allocation, shipment monitoring, returns and COD reconciliation.",
   keywords: [
-    "Unilink Courier Solutions",
+    "UniLink Courier Solutions",
     "UCS courier Pakistan",
     "courier aggregation Pakistan",
     "e-commerce logistics Pakistan",

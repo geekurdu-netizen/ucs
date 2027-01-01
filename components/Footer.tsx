@@ -21,6 +21,7 @@ const cols = [
       ["Express Hub Franchise", "/express-hub"],
       ["Merchant Portal", "https://app.ucs.com.pk"],
       ["U-Stack for Sellers", "https://ustack.ucs.com.pk"],
+      ["Digital Studio", "https://studio.ucs.com.pk"],
       ["D2C Brands", "/#who-we-serve"],
       ["Social Sellers", "/#who-we-serve"],
       ["Enterprises", "/#who-we-serve"],
@@ -78,6 +79,11 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" className={contact}>
+                <MessageCircle size={15} className="shrink-0" /> WhatsApp
+              </a>
+            </li>
+            <li>
               <a href={`tel:${SITE.franchisePhone}`} className={contact}>
                 <Phone size={15} className="shrink-0" /> <span>Express Hub Desk: <span className="whitespace-nowrap">{SITE.franchisePhoneDisplay}</span></span>
               </a>
@@ -96,10 +102,15 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="container-x py-6 text-xs text-white/45">
-          © {new Date().getFullYear()} Unilink Courier Solutions (UCS). Bridging
-          The Gaps.
-        </p>
+        <div className="container-x flex flex-wrap items-center justify-between gap-3 py-6 text-xs text-white/45">
+          <p>
+            © {new Date().getFullYear()} {SITE.legalName} {SITE.tagline}.
+          </p>
+          <div className="flex gap-5">
+            <Link href="/privacy" className="transition hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="transition hover:text-white">Terms of Use</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

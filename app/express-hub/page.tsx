@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: "https://www.ucs.com.pk/express-hub",
   },
   openGraph: {
-    title: "Express Hub Franchise in Pakistan | Unilink Courier Solutions (UCS)",
+    title: "Express Hub Franchise in Pakistan | UniLink Courier Solutions (UCS)",
     description:
       "Operate a local parcel & pickup hub powered by UCS multi-courier coordination, tracking, returns, and COD reconciliation across Pakistan.",
     url: "https://www.ucs.com.pk/express-hub",

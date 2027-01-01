@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title:
     "Track Shipment — TCS, PostEx, CallCourier, Leopards & UCS Tracking Pakistan",
   description:
-    "Track parcels and Cash on Delivery (COD) orders across Pakistan. Unified shipment tracking for Unilink Courier Solutions (UCS), TCS, PostEx, CallCourier, Leopards, and M&P.",
+    "Track parcels and Cash on Delivery (COD) orders across Pakistan. Unified shipment tracking for UniLink Courier Solutions (UCS), TCS, PostEx, CallCourier, Leopards, and M&P.",
   keywords: [
     "UCS tracking",
     "TCS tracking",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const COURIERS = [
   {
-    name: "UCS (Unilink Courier Solutions)",
+    name: "UCS (UniLink Courier Solutions)",
     focus: "Managed Multi-Courier & Express Hub Network",
     desc: "Track shipments booked through UCS across Pakistan with unified status visibility, exception alerts, and COD reconciliation.",
   },
@@ -103,7 +103,7 @@ export default function PublicTrackingPage() {
                 Whether you run a D2C store, manage social commerce orders, or
                 check a customer parcel,{" "}
                 <strong className="text-navy">
-                  Unilink Courier Solutions (UCS)
+                  UniLink Courier Solutions (UCS)
                 </strong>{" "}
                 brings multi-courier coordination,{" "}
                 <strong className="text-navy">Cash on Delivery (COD)</strong>{" "}
