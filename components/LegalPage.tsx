@@ -1,5 +1,6 @@
 import Footer from "./Footer";
 import Header from "./Header";
+import { SITE } from "@/lib/site";
 
 export default function LegalPage({
   title,
@@ -24,6 +25,11 @@ export default function LegalPage({
               <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-slate2">{body}</div>
             </section>
           ))}
+          <address className="mt-10 border-t border-line pt-6 text-sm not-italic leading-relaxed text-slate2">
+            {SITE.legalName}
+            <br />
+            {SITE.address}
+          </address>
         </div>
       </main>
       <Footer />
