@@ -14,6 +14,7 @@ export const SITE = {
   ustackUrl: "https://ustack.ucs.com.pk",
   studioUrl: "https://studio.ucs.com.pk",
   city: "Pakistan",
+  address: "5th Floor, Gohar Center, Wahdat Road, Lahore",
 };
 
 export const NAV = [

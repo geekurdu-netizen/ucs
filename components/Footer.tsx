@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { SITE } from "@/lib/site";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 const cols = [
   [
@@ -97,6 +97,9 @@ export default function Footer() {
               <a href={`mailto:${SITE.email}`} className={`${contact} break-all`}>
                 <Mail size={15} className="shrink-0" /> {SITE.email}
               </a>
+            </li>
+            <li className="flex gap-2.5">
+              <MapPin size={15} className="mt-0.5 shrink-0" /> {SITE.address}
             </li>
           </ul>
         </div>

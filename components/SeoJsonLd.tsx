@@ -11,6 +11,13 @@ export default function SeoJsonLd() {
       "UCS Courier Pakistan",
     ],
     url: baseUrl,
+    legalName: "UniLink Courier Solutions (PVT) Ltd.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "5th Floor, Gohar Center, Wahdat Road",
+      addressLocality: "Lahore",
+      addressCountry: "PK",
+    },
     logo: `${baseUrl}/logo.svg`,
     email: "info@ucs.com.pk",
     telephone: "+923158022220",
