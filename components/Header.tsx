@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Mail, Menu, PackageSearch, Phone, UserRound, X } from "lucide-react";
+import { Boxes, Mail, Menu, PackageSearch, Phone, UserRound, X } from "lucide-react";
 import Logo from "./Logo";
 import { NAV, SITE } from "@/lib/site";
 import { useDemo } from "./DemoModal";
@@ -38,6 +38,9 @@ export default function Header() {
             </a>
           </div>
           <div className="flex items-center gap-6">
+            <a href={SITE.ustackUrl} className={util}>
+              <Boxes size={13} /> U-Stack for Sellers
+            </a>
             <a href="/track" className={util}>
               <PackageSearch size={13} /> Track Shipment
             </a>
@@ -118,6 +121,9 @@ export default function Header() {
                 {n.label}
               </a>
             ))}
+            <a href={SITE.ustackUrl} className="block border-b border-line py-3 text-[15px] font-semibold text-navy">
+              U-Stack for Sellers
+            </a>
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <a
                 href={SITE.portalUrl}

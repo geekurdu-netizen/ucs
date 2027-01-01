@@ -20,6 +20,7 @@ const cols = [
     [
       ["Express Hub Franchise", "/express-hub"],
       ["Merchant Portal", "https://app.ucs.com.pk"],
+      ["U-Stack for Sellers", "https://ustack.ucs.com.pk"],
       ["D2C Brands", "/#who-we-serve"],
       ["Social Sellers", "/#who-we-serve"],
       ["Enterprises", "/#who-we-serve"],

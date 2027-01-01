@@ -10,6 +10,7 @@ export const SITE = {
   franchiseWhatsapp: "923214517420",
   email: "info@ucs.com.pk",
   portalUrl: "https://app.ucs.com.pk",
+  ustackUrl: "https://ustack.ucs.com.pk",
   city: "Pakistan",
 };
 
