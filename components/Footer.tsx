@@ -33,6 +33,7 @@ const cols = [
       ["About", "/#about"],
       ["How It Works", "/#how-it-works"],
       ["Pricing", "/#pricing"],
+      ["Questions", "/#faq"],
       ["Express Hub Playbook", "/express-hub"],
     ],
   ],

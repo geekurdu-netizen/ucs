@@ -25,13 +25,12 @@ export default function Hero() {
         >
           <p className="eyebrow !text-white/70">Courier aggregation in Pakistan</p>
           <h1 className="mt-5 font-display text-[2.5rem] font-extrabold leading-[1.08] tracking-tight sm:text-[3.5rem]">
-            One management layer for every courier you use.
+            Many couriers, one team, every COD rupee accounted for.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            UniLink Courier Solutions connects merchants and courier partners
-            through one coordinated framework. We allocate each shipment, follow
-            it to the last link, handle exceptions and returns, and reconcile
-            every COD rupee.
+            We book each parcel with a courier that suits it, follow it until it
+            is delivered or returned, and reconcile your cash on delivery. You
+            deal with one team: ours.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
