@@ -7,14 +7,12 @@ import { UniversalTracker } from "@/components/shared/universal-tracker";
 
 export const metadata: Metadata = {
   title:
-    "Track Shipment — TCS, PostEx, CallCourier, Leopards & UCS Tracking Pakistan",
+    "Track Shipment — UCS Parcel & COD Tracking Pakistan",
   description:
-    "Track parcels and Cash on Delivery (COD) orders across Pakistan. Unified shipment tracking for UniLink Courier Solutions (UCS), TCS, PostEx, CallCourier, Leopards, and M&P.",
+    "Track parcels and Cash on Delivery (COD) orders booked through UniLink Courier Solutions (UCS), whichever courier carries them across Pakistan.",
   keywords: [
     "UCS tracking",
     "TCS tracking",
-    "PostEx tracking",
-    "CallCourier tracking",
     "Leopards courier tracking",
     "M&P tracking",
     "courier company in Pakistan",
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Multi-Courier & COD Tracking in Pakistan | UCS",
     description:
-      "Check shipment status, delivery progress, and COD order movement across UCS, TCS, PostEx, CallCourier, and other Pakistani courier networks.",
+      "Check the delivery progress of parcels booked through UCS.",
     url: "https://www.ucs.com.pk/track",
     type: "website",
   },
@@ -43,16 +41,6 @@ const COURIERS = [
     name: "TCS Tracking",
     focus: "Nationwide Express & E-Commerce Parcel",
     desc: "Monitor intercity and local TCS consignment movement alongside COD fulfillment workflows for online stores in Pakistan.",
-  },
-  {
-    name: "PostEx Tracking",
-    focus: "E-Commerce Delivery & Cash on Delivery (COD)",
-    desc: "Follow PostEx parcel dispatch, delivery attempts, and COD order lifecycle updates within a single logistics view.",
-  },
-  {
-    name: "CallCourier Tracking",
-    focus: "Pan-Pakistan Parcel & COD Distribution",
-    desc: "Keep tabs on CallCourier shipments across major cities and towns without juggling separate spreadsheets.",
   },
   {
     name: "Leopards Courier Tracking",

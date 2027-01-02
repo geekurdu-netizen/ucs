@@ -12,6 +12,8 @@ import About from "@/components/About";
 import FranchiseBanner from "@/components/FranchiseBanner";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+import Connect from "@/components/Connect";
+import Faq from "@/components/Faq";
 
 export default function Home() {
   return (
@@ -22,6 +24,7 @@ export default function Home() {
         <Benefits />
         <Gap />
         <Services />
+        <Connect />
         <HowItWorks />
         <Finance />
         <WhoWeServe />
@@ -29,6 +32,7 @@ export default function Home() {
         <About />
         <Pricing />
         <FranchiseBanner />
+        <Faq />
         <FinalCTA />
       </main>
       <Footer />

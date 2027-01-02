@@ -26,7 +26,7 @@ export default function DashboardPreview() {
           {[
             ["Orders today", "1,284"],
             ["Delivery rate", "92.4%"],
-            ["COD in transit", pkr(4182500)],
+            ["COD in transit", "PKR 4.18M"],
             ["Merchants", "46"],
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl border border-slate-100 p-3">

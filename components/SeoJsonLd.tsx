@@ -67,7 +67,7 @@ export default function SeoJsonLd() {
       "Cash on Delivery (COD)",
       "COD Reconciliation",
       "Multi-Courier Shipment Tracking",
-      "TCS, PostEx, CallCourier & Leopards Coordination",
+      "TCS, Leopards & M&P Coordination",
       "Returns Management",
       "Express Hub Franchise",
     ],
